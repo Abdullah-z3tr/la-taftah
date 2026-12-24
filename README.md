@@ -125,6 +125,7 @@ python tools/serve.py . 3048
 - خط IBM Plex Sans Arabic، رخصة SIL OFL 1.1.
 - لحن Tonight You Belong to Me، تأليف Billy Rose و Lee David، 1926، معزوف من جديد بصندوق موسيقى.
 - مؤثرات صوتية مسجلة من مكتبة Sonniss GDC، وأصوات الشخصيات من [ElevenLabs](https://elevenlabs.io).
+- ملفات الأصوات موجودة هنا عشان اللعبة تشتغل، ورخصتها للعبة نفسها. لا تأخذها وتستخدمها في مشروع ثاني.
 
 ## الحقوق
 
