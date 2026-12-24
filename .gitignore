@@ -1,0 +1,7 @@
+old/
+voice-choices/
+tools/*
+!tools/serve.py
+.netlify/
+.vercel/
+__pycache__/

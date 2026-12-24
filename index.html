@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>لا تفتح</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="لا تفتح">
+<meta property="og:description" content="الساعة 3:07، وأنت لحالك في الشقة. فيه أحد يدق الباب.">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+:root{--bone:#d9d2c3;--dim:#8f897c;--blood:#a3160f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--bone);font-family:"IBM Plex Sans Arabic",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.layer{position:fixed;inset:0;pointer-events:none}
+.veil{background:#000;opacity:1}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(217,210,195,.45);transition:transform .18s,background .18s}
+#dot.on{transform:scale(2.6);background:var(--bone)}
+#act{position:fixed;left:50%;top:calc(50% + 30px);transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:17px;font-weight:500;white-space:nowrap;text-shadow:0 1px 8px #000;opacity:0;transition:opacity .16s}
+#act.on{opacity:1}
+kbd{font:600 14px "IBM Plex Sans Arabic";direction:ltr;min-width:28px;padding:3px 8px;text-align:center;border:1px solid rgba(217,210,195,.5);border-radius:5px;background:rgba(0,0,0,.45)}
+#hold{position:fixed;left:50%;top:calc(50% + 68px);width:120px;height:3px;margin-left:-60px;background:rgba(217,210,195,.18);opacity:0}
+#hold i{display:block;height:100%;width:0;background:var(--blood)}
+#cap{position:fixed;left:8vw;right:8vw;bottom:9vh;text-align:center;font-size:clamp(20px,2.5vw,32px);font-weight:600;line-height:1.5;text-shadow:0 0 16px #000,0 2px 4px #000;opacity:0;transition:opacity .35s}
+#cap.on{opacity:1}
+#cap small{display:block;font-size:.55em;font-weight:500;color:var(--dim)}
+#cap.red{color:#d8362b}
+#hint{position:fixed;top:5vh;left:0;right:0;text-align:center;font-size:17px;font-weight:500;text-shadow:0 1px 8px #000;opacity:0;transition:opacity .5s}
+#hint.on{opacity:.9}
+#hint kbd{margin:0 5px}
+
+#menu,#end,#pause{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;gap:3.2vh;pointer-events:auto;background:linear-gradient(to left,rgba(0,0,0,.82),rgba(0,0,0,.25) 62%,rgba(0,0,0,.05))}
+#end{background:#000;align-items:flex-start}
+#pause{background:rgba(0,0,0,.78)}
+h1{font-size:clamp(64px,11vw,150px);font-weight:700;line-height:1.05;color:var(--blood);text-shadow:0 0 50px rgba(163,22,15,.35)}
+h2{font-size:clamp(34px,5vw,64px);font-weight:700;line-height:1.3}
+p{font-size:clamp(16px,1.5vw,20px);line-height:1.8;max-width:34em;color:var(--bone)}
+.go{align-self:flex-start;font-size:clamp(20px,2vw,26px);font-weight:600;padding:.5em 1.7em;border:1px solid var(--blood);border-radius:6px;background:rgba(163,22,15,.16);transition:background .2s}
+.go:hover,.go:focus-visible{background:var(--blood);outline:none}
+.go[disabled]{border-color:#444;background:none;color:var(--dim);cursor:default}
+.keys{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:16px;color:var(--bone);max-width:44em}
+.keys span{display:flex;gap:8px;align-items:center}
+.hide{display:none!important}
+
+#tel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:36px;background:rgba(0,0,0,.62);opacity:0;transition:opacity .22s}
+#tel.on{opacity:1}
+.ph{width:min(300px,38vh);aspect-ratio:9/18.6;border-radius:34px;padding:9px;background:#17181b;box-shadow:0 0 0 1px #33353b,0 0 90px rgba(130,160,230,.22);transform:rotate(-2.5deg)}
+.sc{height:100%;border-radius:27px;background:#0b0e14;display:flex;flex-direction:column;overflow:hidden}
+.st{display:flex;justify-content:space-between;padding:11px 20px 4px;font-size:13px;font-weight:600;direction:ltr}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 16px 12px;border-bottom:1px solid #1d222d;font-weight:600;font-size:17px}
+.hd b{width:34px;height:34px;border-radius:50%;background:#2b3345;display:grid;place-items:center;font-size:15px}
+.hd small{display:block;font-size:12px;font-weight:400;color:#8b93a6}
+#msgs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:14px}
+#msgs div{flex:none;align-self:flex-start;max-width:86%;padding:8px 13px;border-radius:15px 4px 15px 15px;background:#1f2736;font-size:17px;font-weight:500;line-height:1.5}
+#msgs div.me{align-self:flex-end;background:#23493c;border-radius:4px 15px 15px 15px}
+#msgs div.bad{background:#5a0f0b;font-weight:700}
+#tel p{font-size:16px}
+#msgs div.pic{padding:5px;background:#5a0f0b}
+#msgs canvas{display:block;width:176px;border-radius:11px}
+#ask{display:flex;flex-direction:column;gap:7px;padding:0 14px 16px;pointer-events:auto}
+#ask button{display:flex;align-items:center;gap:8px;text-align:start;font-size:15px;font-weight:500;padding:8px 10px;border:1px solid #2c5f4f;border-radius:12px;background:#12241f}
+#ask button:hover{background:#23493c}
+
+#arrow{position:fixed;left:0;top:0;opacity:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px;font-weight:600;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 3px #000}
+#arrow svg{width:22px;height:26px;fill:none;stroke:#c9281e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px #000)}
+
+#set{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:rgba(0,0,0,.90);z-index:5}
+.box{width:min(560px,92vw);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:2.0vh;padding:3vh 34px}
+.box h2{font-size:clamp(28px,3.4vw,42px)}
+.box label{display:grid;grid-template-columns:9.5em 1fr 3.2em;align-items:center;gap:16px;font-size:17px;font-weight:500}
+.box output{font-size:15px;color:var(--dim);text-align:end}
+.box input[type=range]{accent-color:var(--blood);width:100%;height:24px;direction:rtl}
+.box input[type=checkbox]{accent-color:var(--blood);width:22px;height:22px;justify-self:start}
+.box select{font:inherit;color:inherit;background:#141210;border:1px solid #4a453c;border-radius:6px;padding:6px 10px}
+.quiet{align-self:flex-start;font-size:clamp(17px,1.6vw,21px);font-weight:500;padding:.35em 1.1em;border:1px solid rgba(217,210,195,.28);border-radius:6px;transition:border-color .2s,background .2s}
+.quiet:hover,.quiet:focus-visible{border-color:var(--bone);background:rgba(217,210,195,.08);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#endN{font-size:18px;font-weight:600;color:var(--blood)}
+#ends{display:flex;gap:10px}
+#ends i{width:13px;height:13px;border-radius:50%;border:1px solid var(--dim)}
+#ends i.got{background:var(--blood);border-color:var(--blood)}
+</style>
+</head>
+<body>
+<div id="hall-stage"></div>
+<div class="layer veil" id="veil"></div>
+<div class="layer hide" id="hud">
+  <div id="dot"></div>
+  <div id="act"><kbd>E</kbd><span></span></div>
+  <div id="hold"><i></i></div>
+  <div id="cap"></div>
+  <div id="hint"></div>
+  <div id="arrow"><span>وقّف الموسيقى</span><svg viewBox="0 0 22 26"><path d="M11 2v20M4 15l7 8 7-8"/></svg></div>
+</div>
+<div class="layer hide" id="tel">
+  <div class="ph"><div class="sc">
+    <div class="st"><span id="clk">3:07</span><span>4%</span></div>
+    <div class="hd"><b>أ</b><div>أبوي<small>آخر ظهور الحين</small></div></div>
+    <div id="msgs"></div>
+    <div id="ask"></div>
+  </div></div>
+  <p><kbd>E</kbd> رجّع الجوال</p>
+</div>
+
+<section id="menu">
+  <h1>لا تفتح</h1>
+  <p>الساعة 3:07، وأنت لحالك في الشقة. فيه أحد يدق الباب.</p>
+  <div class="row"><button class="go" id="start" disabled>يجهز…</button><button class="quiet toset">إعدادات</button></div>
+  <div class="keys">
+    <span><kbd>W A S D</kbd> امشِ</span><span><kbd>الماوس</kbd> ناظر حولك</span><span><kbd>E</kbd> استخدم</span><span><kbd>F</kbd> الكشاف</span><span><kbd>Q</kbd> الجوال</span><span><kbd>Shift</kbd> أسرع</span><span><kbd>Esc</kbd> وقّف</span>
+  </div>
+  <p style="color:var(--dim)">البس السماعات وطفّ النور. فيها لقطات مفزعة ووميض.</p>
+</section>
+
+<section id="pause" class="hide">
+  <h2>موقفة</h2>
+  <button class="go" id="resume">كمّل</button>
+  <button class="quiet toset">إعدادات</button>
+  <button class="quiet" id="restart">من البداية</button>
+  <button class="quiet" id="tomenu">القائمة</button>
+</section>
+
+<section id="end" class="hide">
+  <p id="endN"></p>
+  <h2 id="endT"></h2>
+  <p id="endP"></p>
+  <div id="ends"></div>
+  <div class="row"><button class="go" id="back">من آخر نقطة</button><button class="quiet" id="again">من البداية</button></div>
+</section>
+
+<section id="set" class="hide">
+  <div class="box">
+    <h2>إعدادات</h2>
+    <label>الصوت كله<input type="range" min="0" max="100" data-k="all"><output></output></label>
+    <label>الموسيقى<input type="range" min="0" max="100" data-k="music"><output></output></label>
+    <label>المؤثرات<input type="range" min="0" max="100" data-k="sfx"><output></output></label>
+    <label>الأصوات والكلام<input type="range" min="0" max="100" data-k="voice"><output></output></label>
+    <label>سرعة الماوس<input type="range" min="30" max="250" data-k="mouse"><output></output></label>
+    <label>الإضاءة<input type="range" min="60" max="220" data-k="bright"><output></output></label>
+    <label>جودة الصورة<select data-k="quality"><option value="auto">تلقائي</option><option value="low">خفيفة</option><option value="mid">متوسطة</option><option value="high">عالية</option></select></label>
+    <label>الكلام المكتوب<input type="checkbox" data-k="subs"></label>
+    <label>اهتزاز الكاميرا<input type="checkbox" data-k="sway"></label>
+    <div class="row"><button class="go" id="setx">تم</button><button class="quiet" id="full">ملء الشاشة</button></div>
+  </div>
+</section>
+
+<script>
+// PHONE: the game needs a keyboard and a mouse, so a phone gets one sentence and loads nothing else
+if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+  document.getElementById('veil').remove(); document.querySelector('#menu .row').remove(); document.querySelector('#menu .keys').remove();
+  document.querySelector('#menu p:last-of-type').textContent = 'اللعبة تحتاج كيبورد وماوس. افتح الرابط من الكمبيوتر، والبس السماعات.';
+  document.querySelector('#menu p:last-of-type').style.color = 'var(--bone)'; window.stop();
+}
+</script>
+<script>
+// the set was written for the film: it reads its picture size and the name of a shot from here
+var Q = new URLSearchParams(location.search), SHOT = 'PGAME', W = 1280, H = 720; window.LENS = { r: 0, f: 1 };
+var _f = window.fetch, inSet = function (u) { return typeof u === 'string' && !/^(\.|\/|http|snd|tx\/(face|man|hole|crq))/.test(u) ? 'set/' + u : u; }; window.fetch = function (u, o) { return _f(inSet(u), o).catch(function () { return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return _f(inSet(u), o); }); }); };
+</script>
+<script src="set/three-bundle.js"></script>
+<script>THREE.DefaultLoadingManager.setURLModifier(inSet); THREE.DefaultLoadingManager.onProgress = function (u, a, b) { var s = document.getElementById('start'); if (s.disabled) s.textContent = 'يجهز… ' + Math.min(99, Math.round(a / Math.max(b, 75) * 100)) + '٪'; };</script>
+<script src="set/helpers.js"></script><script src="set/base.js"></script><script src="set/meshes.js"></script><script src="set/set2.js"></script><script src="set/props.js"></script><script src="set/window.js"></script><script src="set/flat.js"></script>
+<script src="sound.js"></script><script src="rooms.js"></script><script src="figure.js"></script><script src="portrait.js"></script><script src="peep.js"></script><script src="picture.js"></script><script src="events.js"></script><script src="story.js"></script><script src="game.js"></script>
+</body>
+</html>
