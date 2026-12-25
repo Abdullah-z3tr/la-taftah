@@ -2,7 +2,8 @@
 var SND = (function () {
   var names = 'tune rain drone clock dread ac hum beat rap0 rap1 rap2 fist0 fist1 bang wall0 wall1 wall2 scratch chair fall curtain creak shut breaker paper mirror drag bug v_open v_who v_key v_come v_come2 v_out v_out2 v_mem1 v_mem2 m_mem1 m_mem2 n_hi n_rule n_in x_nhi x_nopen x_who x_same x_open x_open3 x_know x_where x_got x_got2 x_now x_behind x_hear step0 step1 step2 step3 bare0 bare1 bare2 bare3 buzz torch flick flick2 thunder rumble boom iron third power scare suck breath exhale crack0 crack1 crack2 crack3 lever latch groan keys skin'.split(' ');
   var raw = {}, buf = {}, ctx = null, bus = {}, vol = {}, send = {}, VOL = { all: 1, music: 1, sfx: 1, voice: 1 }, rev, loops = {}, duckTo = 1, S = { ready: null };
-  S.load = function () { return S.ready = Promise.all(names.map(function (n) { return fetch('snd/' + n + '.ogg').then(function (r) { if (!r.ok) throw new Error('snd ' + n); return r.arrayBuffer(); }).then(function (b) { raw[n] = b; }); })); };
+  // one file for all of them: the length of the list, the list {name: [start, size]}, then the recordings
+  S.load = function () { return S.ready = fetch('snd.pack').then(function (r) { if (!r.ok) throw new Error('snd.pack'); return r.arrayBuffer(); }).then(function (b) { var n = new DataView(b).getUint32(0, true), at = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); names.forEach(function (k) { if (!at[k]) throw new Error('snd ' + k); raw[k] = b.slice(4 + n + at[k][0], 4 + n + at[k][0] + at[k][1]); }); }); };
   S.start = async function () {
     if (ctx) { await ctx.resume(); return; }
     ctx = S.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); await ctx.resume();

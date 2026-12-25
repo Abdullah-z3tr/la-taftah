@@ -6,7 +6,7 @@
 
 <p align="center"><b>الساعة 3:07، وأنت لحالك في الشقة. فيه أحد يدق الباب.</b><br>لعبة رعب عربية من منظور الشخص الأول، تشتغل من المتصفح بدون تحميل.</p>
 
-<p align="center"><b>فكرة وتصميم وإخراج: عبد الله الخنبشي</b></p>
+<p align="center"><b>فكرة وتصميم وإخراج: عبدالله الخنبشي</b></p>
 
 <h3 align="center"><a href="https://la-taftah.vercel.app">العب الحين</a></h3>
 
@@ -86,11 +86,15 @@
 
 ## تشغيلها على جهازك
 
-تحتاج Python 3 ومتصفح حديث. من داخل المجلد:
+تحتاج Python 3 ومتصفح حديث. على ويندوز اضغط ضغطتين على ملف «العب لا تفتح» وتشتغل على طول. وعلى غيره، من داخل المجلد:
 
+</div>
+
+```bash
+python3 tools/serve.py . 3048
 ```
-python tools/serve.py . 3048
-```
+
+<div dir="rtl">
 
 وبعدها افتح `http://localhost:3048`
 
@@ -103,32 +107,32 @@ python tools/serve.py . 3048
 | `peep.js` | العين السحرية |
 | `portrait.js` | اللوحة وعيونها وابتسامتها |
 | `figure.js` | الأب، واللي يقلده |
-| `rooms.js` و `set/` | الشقة وتفاصيلها |
-| `sound.js` و `snd/` | الموسيقى والأصوات |
+| `rooms.js` ومجلد `set` | الشقة وتفاصيلها |
+| `sound.js` و `snd.pack` | الموسيقى والأصوات |
 | `picture.js` | حبيبات الفيلم والألوان، وجودة تتكيف مع جهازك |
 
 مكتوبة بـ JavaScript و Three.js، بدون محرك ألعاب.
 
 ## فريق العمل
 
-| | |
-|:--|:--|
-| الفكرة والقصة | **عبد الله الخنبشي** |
-| تصميم اللعبة | **عبد الله الخنبشي** |
-| الإخراج | **عبد الله الخنبشي** |
-| التطوير | **عبد الله الخنبشي** |
-| الإخراج الصوتي | **عبد الله الخنبشي** |
+- **الفكرة والقصة والتصميم:** عبدالله الخنبشي
+- **الإخراج والإخراج الصوتي:** عبدالله الخنبشي
+- **التطوير:** عبدالله الخنبشي
 
 ## المصادر
 
-- [Three.js](https://threejs.org)، رخصة MIT (نصها في `set/three-LICENSE.txt`).
-- خط IBM Plex Sans Arabic، رخصة SIL OFL 1.1.
+- مكتبة [Three.js](https://threejs.org)، رخصة MIT (نصها في `set/three-LICENSE.txt`).
+- خط IBM Plex Sans Arabic، رخصة SIL OFL 1.1 (نصها في `fonts/OFL.txt`).
 - لحن Tonight You Belong to Me، تأليف Billy Rose و Lee David، 1926، معزوف من جديد بصندوق موسيقى.
 - مؤثرات صوتية مسجلة من مكتبة Sonniss GDC، وأصوات الشخصيات من [ElevenLabs](https://elevenlabs.io).
-- ملفات الأصوات موجودة هنا عشان اللعبة تشتغل، ورخصتها للعبة نفسها. لا تأخذها وتستخدمها في مشروع ثاني.
+- الأصوات مجمّعة في ملف واحد داخل اللعبة، ورخصتها للعبة نفسها. لا تطلّعها وتستخدمها في مشروع ثاني.
 
 ## الحقوق
 
-© 2026 عبد الله الخنبشي. جميع الحقوق محفوظة. ما عدا المصادر المذكورة فوق، فكل واحد منها له رخصته.
+© 2026 عبدالله الخنبشي. جميع الحقوق محفوظة. ما عدا المصادر المذكورة فوق، فكل واحد منها له رخصته.
 
 </div>
+
+---
+
+**La Taftah (Don't Open)** is an Arabic first-person horror game that runs in the browser. It is 3:07 a.m., you are home alone, and a voice at the door says it is your father. Four chapters, five endings, headphones on. It needs a computer with a keyboard and mouse, and it has jump scares, flashing lights and sudden loud sounds. All rights reserved, except for the credited third-party work.
